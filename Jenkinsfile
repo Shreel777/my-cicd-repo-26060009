@@ -36,6 +36,8 @@ pipeline {
                 sh '''
                  echo " building docker image"
                  docker build -t shreel1928/my-node-app:latest .
+                  docker build -t shreel1928/my-node-app:${BUILD_NUMBER} .
+                  docker tag -t shreel1928/my-node-app:${BUILD_NUMBER} shreel1928/my-node-app:latest
                '''
             }
         }
@@ -43,7 +45,7 @@ pipeline {
         stage('Run Docker Container') {
             steps {
                 sh '''
-               docker run -d --name cont-new -p 3001:3000 shreel1928/my-node-app:latest
+               docker run -d --name cont-new -p 3001:3000 shreel1928/my-node-app:${BUILD_NUMBER}
                '''
             }
         }
