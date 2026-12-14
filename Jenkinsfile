@@ -138,8 +138,8 @@ pipeline {
             }
         }
 
-        // 10. Deploy new Apache container
-        stage('Deploy node") {
+   
+        stage("Deploy node") {
             steps {
                 script {
                     env.DEPLOYMENT_STARTED = "true"
