@@ -8,8 +8,8 @@ pipeline {
         IMAGE_NAME = "shreel1928/my-node-app"
 
         CONTAINER_NAME = "cont-new"
-        HOST_PORT = "3000"
-        CONTAINER_PORT = "3000"
+        HOST_PORT = "9001"
+        CONTAINER_PORT = "9001"
 
         PREVIOUS_IMAGE = ""
         DEPLOYMENT_STARTED = "false"
