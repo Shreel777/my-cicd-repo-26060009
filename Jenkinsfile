@@ -9,19 +9,21 @@ pipeline {
 
        stage('Build') {
            steps {
-               sh 'npm install'
+               sh '''npm install
+              '''
            }
        }
        stage('Test') {
            steps {
-               sh './jenkins/scripts/test.sh'
+               sh '''./jenkins/scripts/test.sh
+           '''
            }
        }
              
 
         stage('Build Docker Image') {
             steps {
-                sh '''docker build -t shreel1928/my-node-app:latest
+                sh '''docker build -t shreel1928/my-node-app:latest .
                '''
             }
         }
@@ -29,7 +31,7 @@ pipeline {
         stage('Run Docker Container') {
             steps {
                 sh '''
-               docker run -d --name cont-new -p 3001:3001 shreel1928/my-node-app:latest
+               docker run -d --name cont-new -p 3001:3000 shreel1928/my-node-app:latest
                '''
             }
         }
