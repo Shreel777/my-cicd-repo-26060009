@@ -42,13 +42,7 @@ pipeline {
             }
         }
 
-        stage('Run Docker Container') {
-            steps {
-                sh '''
-               docker run -d --name cont-new -p 3001:3000 shreel1928/my-node-app:${BUILD_NUMBER}
-               '''
-            }
-        }
+        
  stage('Docker Hub Login') {
             steps {
                 withCredentials([
