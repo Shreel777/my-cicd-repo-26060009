@@ -5,7 +5,7 @@ pipeline {
         DOCKERHUB_USER = "shreel1928"
         DOCKERHUB_REPO = "my-node-app"
 
-        IMAGE_NAME = "shreel1928/my-node-app"
+        IMAGE_NAME = "node-new"
 
         CONTAINER_NAME = "cont-new"
         HOST_PORT = "9001"
@@ -35,8 +35,8 @@ pipeline {
             steps {
                 sh '''
                  echo " building docker image"
-                 docker build -t shreel1928/my-node-app:latest .
-                  docker build -t shreel1928/my-node-app:${BUILD_NUMBER} .
+                 docker build -t ${IMAGE_NAME}:latest .
+                  docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
                   
                '''
             }
