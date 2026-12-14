@@ -37,7 +37,7 @@ pipeline {
                  echo " building docker image"
                  docker build -t shreel1928/my-node-app:latest .
                   docker build -t shreel1928/my-node-app:${BUILD_NUMBER} .
-                  docker tag -t shreel1928/my-node-app:${BUILD_NUMBER} shreel1928/my-node-app:latest
+                  
                '''
             }
         }
