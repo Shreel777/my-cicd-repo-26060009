@@ -21,13 +21,16 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t shreel1928/my-node-app:latest'
+                sh '''docker build -t shreel1928/my-node-app:latest
+               '''
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d --name cont-new -p 3001:3001 shreel1928/my-node-app:latest'
+                sh '''
+               docker run -d --name cont-new -p 3001:3001 shreel1928/my-node-app:latest
+               '''
             }
         }
     }
@@ -35,7 +38,7 @@ pipeline {
     post {
         always {
             echo 'Cleaning up...'
-           // sh 'docker rm -f jenkins-node-app || true'
+           // sh 'docker rm -f cont-new || true'
         }
     }
 }
