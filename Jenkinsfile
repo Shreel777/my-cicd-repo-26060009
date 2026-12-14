@@ -171,10 +171,5 @@ pipeline {
        
     }   
 
-    post {
-        always {
-            echo 'Cleaning up...'
-           // sh 'docker rm -f cont-new || true'
-        }
-    }
+    
 }
